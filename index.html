@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issam Abi Nader</title>
+<meta name="description" content="Professional profile of Issam Abi Nader, education and TVET specialist, curriculum developer and trainer of trainers in Lebanon and the Arab region.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: a sticky identity rail beside the record, as on the other profile.
+   Palette: light paper-white ground, cobalt for the name and key marks, graphite text.
+   Different theme from the other profile page: light, cobalt, Sora and Manrope. */
+:root {
+  --bg: #f5f6f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f7;
+  --line: #d9dee9;
+  --text: #1b2230;
+  --muted: #5d6779;
+  --accent: #2347d6;
+  --accent-soft: #e4eaff;
+  --teal: #0f7a6a;
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+  min-height: 100vh;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.rail {
+  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+  padding: 48px 30px 40px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.monogram {
+  width: 92px; height: 92px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: -0.01em;
+}
+.rail h2 {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 600;
+  margin: 24px 0 4px; letter-spacing: -0.01em;
+}
+.rail .role { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.rail .place { color: var(--muted); margin: 10px 0 0; font-size: 0.9rem; }
+.stats {
+  display: grid; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none;
+}
+.stats li {
+  background: var(--accent-soft); border-radius: 12px; padding: 14px 16px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+}
+.stats strong {
+  font-family: var(--font-display); font-size: 1.4rem; color: var(--accent);
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+.stats span { font-size: 0.85rem; color: var(--text); text-align: right; }
+
+.rail h3 {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--muted); font-weight: 600; margin: 32px 0 10px;
+}
+.rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.92rem; }
+.rail a { color: var(--accent); text-decoration: none; }
+.rail a:hover { text-decoration: underline; }
+
+.record { padding: 56px 56px 80px; min-width: 0; }
+.record header { padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.record h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1; letter-spacing: -0.025em; font-weight: 700;
+  margin: 0; text-wrap: balance;
+}
+.record .lede { color: var(--teal); font-weight: 600; margin: 12px 0 0; font-size: 1.1rem; }
+
+section { padding: 36px 0; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+.label {
+  font-family: var(--font-display); font-size: 1.2rem; font-weight: 600;
+  margin: 0 0 16px; display: flex; align-items: baseline; gap: 10px;
+}
+.label .count { font-family: var(--font-body); font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+
+.about p { max-width: 68ch; margin: 0 0 14px; }
+.about p:last-child { margin-bottom: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.chips li {
+  padding: 6px 13px; border-radius: 8px; background: var(--surface);
+  border: 1px solid var(--line); font-size: 0.92rem;
+}
+.chips li.key { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+
+/* Experience: a vertical timeline with year on the left */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline li {
+  display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 18px;
+  padding: 16px 0; border-top: 1px solid var(--line);
+}
+.timeline li:first-child { border-top: 0; padding-top: 0; }
+.timeline time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; padding-top: 2px; }
+.timeline b { display: block; font-weight: 600; font-size: 1rem; }
+.timeline .org { color: var(--muted); font-size: 0.92rem; }
+.timeline p { margin: 6px 0 0; font-size: 0.93rem; }
+
+.orgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+.orgs li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; font-weight: 600; font-size: 0.95rem;
+}
+
+.pubs, .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pubs li, .plain li { padding-left: 18px; position: relative; font-size: 0.95rem; }
+.pubs li::before, .plain li::before {
+  content: ""; position: absolute; left: 0; top: 0.7em; width: 7px; height: 7px; border-radius: 50%; background: var(--teal);
+}
+.pubs span { color: var(--muted); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.split h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin: 0 0 12px; }
+
+.langs { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+.langs th, .langs td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.langs th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.langs td:nth-child(n+2) { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 880px) {
+  .shell { grid-template-columns: 1fr; }
+  .rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 36px 20px; }
+  .record { padding: 36px 20px 56px; }
+  .split { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail" aria-label="Profile summary">
+    <div class="monogram" aria-hidden="true">IA</div>
+    <h2>Issam Abi Nader</h2>
+    <p class="role">Head of Theoretical Studies, HITI</p>
+    <p class="place">Dekwaneh, Beirut, Lebanon</p>
+
+    <ul class="stats">
+      <li><strong>30+</strong><span>Years in education and TVET</span></li>
+      <li><strong>14</strong><span>Agriculture curricula for FAO</span></li>
+      <li><strong>10+</strong><span>Organisations worked with</span></li>
+    </ul>
+
+    <h3>Organisation</h3>
+    <ul>
+      <li><a href="https://www.ward-lb.org">WARD</a> · President (2019–present)</li>
+      <li>Founding member, WARD (NGO)</li>
+    </ul>
+
+    <h3>Languages</h3>
+    <ul>
+      <li>Arabic · mother tongue</li>
+      <li>French · C1</li>
+      <li>English · B1–B2</li>
+    </ul>
+  </aside>
+
+  <main class="record">
+    <header>
+      <h1>Issam Abi Nader</h1>
+      <p class="lede">Education &amp; TVET specialist · Curriculum developer · Trainer of trainers</p>
+    </header>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 class="label" id="about-h">Profile</h2>
+      <p>Issam has worked at the Higher Industrial Technical Institute (HITI) in Dekwaneh since 1995, where he has led the theoretical studies department since 2001 and served as its director from 2008 to 2013. Since 2008 he has also worked as a consultant and expert for UNESCO, and since 2016 for the ILO, FAO and several NGOs, designing competency-based curricula and training teachers and trainers across Lebanon and the region.</p>
+      <p>He was vice president of WARD (Welfare Association for Research and Development) from 2013 to 2018 and has been its president since 2019. He was also cluster coordinator of the UNESCO-UNEVOC centres in the Arab states from 2012 to 2018.</p>
+    </section>
+
+    <section aria-labelledby="exp-h">
+      <h2 class="label" id="exp-h">Expertise</h2>
+      <ul class="chips">
+        <li class="key">Curriculum development</li>
+        <li class="key">Competency-based training (CBT)</li>
+        <li class="key">TVET</li>
+        <li class="key">Trainer of trainers</li>
+        <li class="key">DACUM occupational analysis</li>
+        <li>Entrepreneurship education</li>
+        <li>Quality assurance &amp; accreditation</li>
+        <li>Educational management</li>
+        <li>Financial literacy</li>
+        <li>Life and work skills</li>
+        <li>Lesson planning &amp; pedagogy</li>
+        <li>Focus groups &amp; facilitation</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="work-h">
+      <h2 class="label" id="work-h">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <time>2001 – present</time>
+          <div>
+            <b>Head of the theoretical studies department</b>
+            <div class="org">Higher Industrial Technical Institute (HITI), Dekwaneh</div>
+            <p>Manages the course grid, leads the teachers' committee for the Bachelor technical degree, and supervises the implementation of the official curriculum.</p>
+          </div>
+        </li>
+        <li>
+          <time>2023 – present</time>
+          <div>
+            <b>Consultant / Expert</b>
+            <div class="org">Center for Educational Research and Development (CERD), Lebanon</div>
+            <p>Education expertise, curriculum development and strategy.</p>
+          </div>
+        </li>
+        <li>
+          <time>2019 – 2026</time>
+          <div>
+            <b>President</b>
+            <div class="org">WARD (Welfare Association for Research and Development)</div>
+            <p>Administration, development project design and management, training and consultancy.</p>
+          </div>
+        </li>
+        <li>
+          <time>2013 – 2018</time>
+          <div>
+            <b>Vice president</b>
+            <div class="org">WARD (Welfare Association for Research and Development)</div>
+          </div>
+        </li>
+        <li>
+          <time>2012 – 2018</time>
+          <div>
+            <b>Cluster coordinator of UNEVOC centres in the Arab states</b>
+            <div class="org">UNESCO-UNEVOC International Centre, Bonn, Germany</div>
+            <p>Facilitated coordination of the UNEVOC network in the cluster, helped monitor TVET activities and encouraged networking.</p>
+          </div>
+        </li>
+        <li>
+          <time>2022 – 2023</time>
+          <div>
+            <b>Consultant / Expert</b>
+            <div class="org">International Labour Organization (ILO), Regional Office for the Arab States</div>
+            <p>Developed quality assurance, accreditation, testing and certification standards for private non-formal TVET providers, toward a National Quality Assurance Framework. Ran DACUM analysis and developed occupational standards and a competency-based curriculum for machine operators in the agrifood industries.</p>
+          </div>
+        </li>
+        <li>
+          <time>2008 – 2020</time>
+          <div>
+            <b>Consultant / Expert</b>
+            <div class="org">UNESCO Regional Office for the Arab States, Beirut</div>
+            <p>Studies, workshops and projects, including the Life and Work Skills study and the "Life and Work Skills" curriculum. Member of the UNEVOC-UNESCO network.</p>
+          </div>
+        </li>
+        <li>
+          <time>2017 – 2022</time>
+          <div>
+            <b>Consultant / Expert</b>
+            <div class="org">Food and Agriculture Organization (FAO), Lebanon</div>
+            <p>Competency-based curricula for agriculture BT level, syllabi for agriculture vocational schools, a financial literacy trainer manual for rural areas, and training of agricultural school teachers. Also created a digital "Rural Entrepreneurship e-Academy" portal.</p>
+          </div>
+        </li>
+        <li>
+          <time>2020 – 2021</time>
+          <div>
+            <b>Consultant / Expert</b>
+            <div class="org">FAO Syria</div>
+            <p>Curriculum for agriculture BT level, its job referential, and training of teachers in competency-based curriculum design.</p>
+          </div>
+        </li>
+        <li>
+          <time>2016 – 2018</time>
+          <div>
+            <b>Consultant / Expert</b>
+            <div class="org">AVSI, Lebanon</div>
+            <p>Syllabi for short and medium term courses in animal and vegetable production, and a training of trainers for teachers.</p>
+          </div>
+        </li>
+        <li>
+          <time>2017 – 2018</time>
+          <div>
+            <b>Consultant / Expert</b>
+            <div class="org">SAFADI Foundation, Tripoli</div>
+            <p>Ten Level 2 curricula for construction and service occupations, including plumbing, electricity, welding and elderly care.</p>
+          </div>
+        </li>
+        <li>
+          <time>2018</time>
+          <div>
+            <b>Consultant / Expert</b>
+            <div class="org">CESVI Lebanon</div>
+            <p>Training of technical school teachers and coordinators, and coaching teachers in harmonising their curricula.</p>
+          </div>
+        </li>
+        <li>
+          <time>2017</time>
+          <div>
+            <b>Consultant / Expert</b>
+            <div class="org">Norwegian People's Aid (NPA)</div>
+            <p>Member of the team mapping TVET needs for the petroleum sector in Lebanon, for WARD.</p>
+          </div>
+        </li>
+        <li>
+          <time>2008 – 2013</time>
+          <div>
+            <b>Director</b>
+            <div class="org">Higher Industrial Technical Institute (HITI), Dekwaneh</div>
+            <p>Planning and management, monitoring and evaluation of the educational process, and public relations with local, regional and international organisations.</p>
+          </div>
+        </li>
+        <li>
+          <time>1995 – 2000</time>
+          <div>
+            <b>Chief of the telecommunication laboratory</b>
+            <div class="org">Higher Industrial Technical Institute (HITI), Dekwaneh</div>
+            <p>Managed the electronics workshops and courses, led the curricula committee reform for the Bachelor technical degree, and organised professional training for students.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="trained-h">
+      <h2 class="label" id="trained-h">Worked with</h2>
+      <ul class="orgs">
+        <li>FAO</li>
+        <li>UNESCO</li>
+        <li>UNESCO-UNEVOC</li>
+        <li>ILO</li>
+        <li>AVSI</li>
+        <li>CESVI</li>
+        <li>Norwegian People's Aid</li>
+        <li>SAFADI Foundation</li>
+        <li>CERD</li>
+        <li>Ministry of Agriculture</li>
+        <li>Ministry of Social Affairs</li>
+        <li>WARD</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="train-h">
+      <h2 class="label" id="train-h">Training and conferences</h2>
+      <ul class="plain">
+        <li>Trained teachers from the Ministry of Labour and Social Affairs in Iraq (2025)</li>
+        <li>Trained teachers in Syria, online, with FAO Syria and WARD (2020–2021)</li>
+        <li>Trained teachers of the Ministry of Agriculture and counsellors of the Ministry of Social Affairs in Lebanon, with FAO and WARD (2017–2019)</li>
+        <li>Workshop on entrepreneurship education and MOOCs, ENSET Morocco, with UNESCO-UNEVOC (2016)</li>
+        <li>Panellist and animator at UNESCO-UNEVOC experts' meetings and the UNEVOC Global Forum, Bonn (2014–2015)</li>
+        <li>Participant in the UNESCO HQ inception and validation workshops on TVET teachers and instructors in the Arab region, Paris (2013)</li>
+      </ul>
+    </section>
+
+    <section class="split" aria-labelledby="pub-h">
+      <div>
+        <h2 class="label" id="pub-h">Publications</h2>
+        <ul class="pubs">
+          <li>Understanding gender disparities in STEM-related TVET, Lebanon synthesis report <span>· UNESCO-UNEVOC, 2020</span></li>
+          <li>Enhancing institutionalised partnerships between TVET institutions and the world of work in the Arab States, Lebanon case study <span>· 2019</span></li>
+          <li>Life and Work Skills for TVET <span>· UNESCO, 2018</span></li>
+          <li>14 short and medium term curricula for agriculture vocational schools, plant and animal production <span>· FAO, 2018</span></li>
+          <li>Mapping TVET needs for the emerging petroleum industry in Lebanon <span>· NPA, 2017</span></li>
+          <li>10 short term curricula for the SAFADI Foundation training centre <span>· 2017</span></li>
+          <li>Entrepreneurship education curricula and books, VET and general education <span>· CERD, 2012–2014</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="label" id="edu-h">Education</h2>
+        <ul class="plain">
+          <li>B.A. in Computer Science, MECAT (MUBS), Lebanon <span>· 2007</span></li>
+          <li>B.A. in Technical Teaching (Electronics), IPNET, National Pedagogical Institute for Technical Education, Lebanon <span>· 1988</span></li>
+          <li>T.S. Diploma in Electronics, Industrial Technical Institute (ITI), Lebanon <span>· 1985</span></li>
+          <li>Training for trainers in pedagogy through objectives, ILO International Centre, Turin <span>· 1992</span></li>
+          <li>Training on TVET leadership, UNESCO-UNEVOC, Bonn <span>· 2016</span></li>
+          <li>Training on DACUM, ILO, Beirut <span>· 2019</span></li>
+          <li>ILO and ITC-ILO e-learning on digital TVET, skills anticipation and systemic skills development <span>· 2020–2021</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="com-h">
+      <h2 class="label" id="com-h">Committees, honours and memberships</h2>
+      <ul class="plain">
+        <li>Member of the Higher Committee of TVET curricula, Lebanon</li>
+        <li>Member of the jury for graduation projects in VET schools, since 1997</li>
+        <li>Member of the curricula committee for the Bachelor technical degree in industrial electronics</li>
+        <li>Certificate of appreciation for performance and quality of work, from the Minister of Education and Higher Education, Lebanon</li>
+        <li>President and founding member of WARD (NGO)</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="lang-h">
+      <h2 class="label" id="lang-h">Languages</h2>
+      <table class="langs">
+        <thead>
+          <tr><th>Language</th><th>Listening</th><th>Reading</th><th>Spoken interaction</th><th>Spoken production</th><th>Writing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>French</td><td>C1</td><td>C1</td><td>C1</td><td>C1</td><td>C1</td></tr>
+          <tr><td>English</td><td>B1</td><td>B2</td><td>B1</td><td>B1</td><td>B1</td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted);font-size:0.88rem;margin:12px 0 0">Arabic is his mother tongue. Levels follow the Common European Framework of Reference for Languages.</p>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>
