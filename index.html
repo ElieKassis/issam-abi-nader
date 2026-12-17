@@ -153,13 +153,14 @@ section:last-of-type { border-bottom: 0; }
   .split { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
 }
+.photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: block; border: 3px solid var(--surface-2); }
 </style>
 </head>
 <body>
 <div class="shell">
 
   <aside class="rail" aria-label="Profile summary">
-    <div class="monogram" aria-hidden="true">IA</div>
+    <img class="photo" src="photo.jpg" alt="Issam Abi Nader" width="120" height="120">
     <h2>Issam Abi Nader</h2>
     <p class="role">Head of Theoretical Studies, HITI</p>
     <p class="place">Dekwaneh, Beirut, Lebanon</p>
